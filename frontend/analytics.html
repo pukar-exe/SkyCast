@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SkyCast · WeatherIQ Analytics</title>
+  <meta name="theme-color" content="#08163b">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="analytics.css">
+  <script type="module" src="js/analytics.js"></script>
+</head>
+<body class="analytics-body">
+  <header class="topbar">
+    <div class="nav-wrap">
+      <a class="brand" href="/" aria-label="SkyCast home"><span class="wx wx-partly logo-wx" aria-hidden="true"><span class="sun"></span><span class="cloud"></span></span><span>Sky<span class="brand-blue">Cast</span></span></a>
+      <nav aria-label="Main navigation">
+        <a class="nav-button" href="/">⌂ Home</a>
+        <a class="nav-button active" href="analytics.html" aria-current="page">▥ Analytics</a>
+      </nav>
+      <div class="theme-switch" aria-label="Color theme"><button id="themeLight" aria-label="Light theme">☀</button><button id="themeDark" aria-label="Dark theme">☾</button></div>
+    </div>
+  </header>
+  <main class="dashboard analytics">
+    <div class="analytics-intro">
+      <div><p class="eyebrow">WEATHERIQ ENGINE</p><h1>Weather intelligence</h1><p class="subtle">Explore historical patterns and evaluate independent temperature predictions.</p></div>
+      <span id="modeBadge" class="data-badge demo-badge">DEMO · Synthetic</span>
+    </div>
+    <section class="glass filters">
+      <form id="filters" class="filters-grid">
+        <label>Data mode<select id="mode"><option value="demo">Demo · synthetic</option><option value="live">Real · ERA5 archive</option></select></label>
+        <label>Location<select id="place" required></select></label>
+        <label>From (optional)<input id="start" type="date"></label>
+        <label>To (optional)<input id="end" type="date"></label>
+        <label>Group by<select id="group"><option value="year">Year</option><option value="month">Month</option></select></label>
+        <button class="primary-button" type="submit" id="load">Analyze weather</button>
+      </form>
+      <p id="status" role="status" aria-live="polite" class="subtle">Connecting to the local WeatherIQ API…</p>
+      <p id="dataNote" class="small-note">Demo uses generated 2020–2024 weather records, not observations. Real results require an ingested ERA5 dataset.</p>
+    </section>
+    <section class="analytics-kpis" aria-label="Historical dataset statistics">
+      <div class="glass stat"><span>Hourly records analyzed</span><strong id="rows">—</strong><small id="span">Selected date range</small></div>
+      <div class="glass stat"><span>Complete temperature days</span><strong id="days">—</strong><small>24 hourly temperature values</small></div>
+      <div class="glass stat"><span>Missing hourly timestamps</span><strong id="missing">—</strong><small>Within loaded date span</small></div>
+      <div class="glass stat"><span>Complete rainfall days</span><strong id="rainDays">—</strong><small>24 hourly rainfall values</small></div>
+    </section>
+    <div class="analytics-grid one-chart">
+      <section class="glass graph-panel">
+        <div class="panel-heading"><h2>Rainfall patterns</h2><span class="secondary-label">mm · UTC days</span></div>
+        <div class="chart-legend"><span class="legend-dot cyan"></span> Total precipitation</div>
+        <canvas id="rainGraph" role="img" aria-label="Historical precipitation totals. Exact values are in the history table."></canvas>
+        <p class="small-note">Totals omit incomplete rainfall days. Check coverage before comparing.</p>
+      </section>
+    </div>
+    <section class="glass table-panel">
+      <div class="panel-heading"><h2>Historical data summary</h2><button type="button" id="download" class="pill-button" disabled>Export CSV</button></div>
+      <div class="table-scroll"><table><thead><tr><th>Period</th><th>Mean °C</th><th>Min °C</th><th>Max °C</th><th>Rain mm</th><th>Humidity %</th><th>Wind km/h</th><th>Temp days</th><th>Rain days</th></tr></thead><tbody id="historyRows"><tr><td colspan="9">No analysis loaded.</td></tr></tbody></table></div>
+    </section>
+    <section class="glass model-panel">
+      <div class="panel-heading"><h2>Independent ML prediction</h2><span class="secondary-label">Gradient boosting regression</span></div>
+      <p id="mlStatus" class="subtle" role="status">Model uses the full archive available for the selected location, independently of the historical filter dates.</p>
+      <div class="model-kpis">
+        <div class="stat model-stat"><span>Estimated daily mean</span><strong id="prediction">—</strong><small id="targetDate">Next archive day</small></div>
+        <div class="stat model-stat"><span>Model MAE / RMSE</span><strong id="modelError">—</strong><small>Held-out data · °C</small></div>
+        <div class="stat model-stat"><span>Baseline MAE / RMSE</span><strong id="baselineError">—</strong><small>Previous-day persistence · °C</small></div>
+        <div class="stat model-stat"><span>Train / test days</span><strong id="split">—</strong><small>Chronological 80/20 split</small></div>
+      </div>
+      <div class="chart-legend"><span class="legend-dot cyan"></span> Actual / reference <span class="legend-dot warm"></span> Predicted <span class="legend-dot vio"></span> Persistence</div>
+      <canvas id="mlGraph" role="img" aria-label="Recent held-out daily temperature comparison; accessible table follows."></canvas>
+      <p class="small-note" id="mlNote">The target is one day after the latest complete archive day, not necessarily tomorrow. Demo evaluations are not evidence of real prediction accuracy.</p>
+      <details><summary>Inspect recent held-out values</summary><div class="table-scroll"><table><thead><tr><th>UTC date</th><th>Actual °C</th><th>Predicted °C</th><th>Baseline °C</th></tr></thead><tbody id="mlRows"><tr><td colspan="4">No model result loaded.</td></tr></tbody></table></div></details>
+    </section>
+    <footer><span>SkyCast · WeatherIQ · Historical source: Open-Meteo ERA5 reanalysis. Demo data is synthetic.</span><a href="/">Return to forecast</a></footer>
+  </main>
+</body>
+</html>

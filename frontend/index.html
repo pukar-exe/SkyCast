@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="SkyCast — simple, beautiful global weather forecasts.">
+  <meta name="theme-color" content="#08163b">
+  <title>SkyCast · Weather Forecast</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body class="weather-page"><div class="scene-image page-scene" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="nav-wrap">
+      <a class="brand" href="#" aria-label="SkyCast home">
+        <span class="wx wx-partly logo-wx" aria-hidden="true"><span class="sun"></span><span class="cloud"></span></span>
+        <span>Sky<span class="brand-blue">Cast</span></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <button class="nav-button active" id="homeBtn" aria-label="Back to Home"><span aria-hidden="true">⌂</span> Home</button>
+        <a class="nav-button" href="analytics.html"><span aria-hidden="true">▥</span> Analytics</a>
+        <button class="nav-button" id="aboutBtn"><span aria-hidden="true">ⓘ</span> About</button>
+        <button class="nav-button" id="settingsBtn"><span aria-hidden="true">⚙</span> Settings</button>
+      </nav>
+      <div class="header-actions">
+        <button class="header-search" id="headerSearch" aria-label="Search for a city"><span class="search-icon" aria-hidden="true"></span> Search for a city…</button>
+        <div class="theme-switch" aria-label="Color theme">
+          <button id="lightBtn" aria-label="Light theme" title="Light theme">☀</button>
+          <button id="darkBtn" aria-label="Dark theme" title="Dark theme" aria-pressed="true">☾</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="dashboard">
+    <div id="status" class="status-bar" role="status" aria-live="polite">
+      <span class="loading-dot"></span><span id="statusText">Connecting to weather service…</span>
+      <button id="retryBtn" class="text-button" hidden>Retry</button>
+      <label class="mode-control" for="dataMode">Data mode <select id="dataMode"><option value="demo">Demo / offline</option><option value="live">Live weather</option></select></label>
+    </div>
+    <section class="weather-hero glass" aria-labelledby="placeName">
+      <div class="scene-image hero-scene" aria-hidden="true"></div><div class="hero-left">
+        <div class="location-row">
+          <button id="locationBtn" class="location-control" aria-label="Change location"><span class="pin-icon" aria-hidden="true"></span><span id="placeName">Kathmandu, Nepal</span><span class="chevron" aria-hidden="true"></span></button>
+          <button id="favoriteBtn" class="icon-button" aria-label="Save location" aria-pressed="false" title="Save location">☆</button>
+          <button id="geoBtn" class="icon-button" aria-label="Use my location" title="Use approximate location">◎</button>
+        </div>
+        <div class="current-weather">
+          <div id="mainIcon" class="main-weather-icon" aria-hidden="true"><span class="wx wx-partly"><span class="sun"></span><span class="cloud"></span></span></div>
+          <div class="weather-copy">
+            <div class="temperature" id="currentTemp">—<span>°C</span></div>
+            <h1 id="condition">Loading forecast</h1>
+            <p id="feels">Feels like —</p>
+          </div>
+        </div>
+        <div class="range">
+          <span><b class="high-arrow">↑</b><strong id="todayHigh">—</strong> <span class="range-label">High</span></span>
+          <span class="range-divider"></span>
+          <span><b class="low-arrow">↓</b><strong id="todayLow">—</strong> <span class="range-label">Low</span></span>
+        </div>
+        <div class="hero-foot"><span id="localTime">Local forecast time</span><span class="dot-separator"></span><span id="sourceLabel">Open-Meteo</span></div>
+        <p class="scene-credit" id="sceneCredit">Illustrative background · not live imagery</p>
+      </div>
+      <div class="hero-right">
+        <div class="metric"><span class="metric-symbol drop" aria-hidden="true">◕</span><div><span>Humidity</span><strong id="humidity">—</strong></div></div>
+        <div class="metric"><span class="metric-symbol" aria-hidden="true">≋</span><div><span>Wind speed</span><strong id="windSpeed">—</strong></div></div>
+        <div class="metric"><span class="metric-symbol direction" aria-hidden="true">➤</span><div><span>Wind direction</span><strong id="windDirection">—</strong></div></div>
+        <div class="metric"><span class="metric-symbol eye" aria-hidden="true">◉</span><div><span>Visibility</span><strong id="visibility">—</strong></div></div>
+        <div class="metric"><span class="metric-symbol" aria-hidden="true">◴</span><div><span>Surface pressure</span><strong id="pressure">—</strong></div></div>
+      </div>
+    </section>
+    <div class="forecast-layout">
+      <div class="forecast-column">
+        <section class="glass forecast-panel">
+          <div class="panel-heading"><h2><span class="heading-icon" aria-hidden="true">◷</span> Hourly Forecast</h2><button class="pill-button" id="hourlyBtn" aria-controls="hourlyForecast" aria-expanded="false">Next 24h <span aria-hidden="true">›</span></button></div>
+          <div id="hourlyForecast" tabindex="0" role="region" class="hourly-grid" aria-label="Upcoming hourly forecasts"></div>
+        </section>
+        <section class="glass forecast-panel">
+          <div class="panel-heading"><h2><span class="heading-icon calendar-icon" aria-hidden="true">▦</span> 7-Day Forecast</h2><span class="secondary-label">Select a day for details</span></div>
+          <div id="dailyForecast" tabindex="0" role="region" class="daily-grid" aria-label="Seven day forecast"></div>
+        </section>
+      </div>
+      <aside class="side-column">
+        <section class="glass highlights">
+          <div class="panel-heading"><h2><span class="heading-icon gold" aria-hidden="true">★</span> Today's Highlights</h2></div>
+          <div class="highlight-list">
+            <div class="highlight"><span class="highlight-icon coral" aria-hidden="true">♨</span><div><span>Maximum temperature</span><strong id="maxTemp">—</strong></div></div>
+            <div class="highlight"><span class="highlight-icon blue" aria-hidden="true">❄</span><div><span>Minimum temperature</span><strong id="minTemp">—</strong></div></div>
+            <div class="highlight"><span class="highlight-icon gold" aria-hidden="true">☀</span><div><span>Sunrise</span><strong id="sunrise">—</strong></div></div>
+            <div class="highlight"><span class="highlight-icon coral" aria-hidden="true">◒</span><div><span>Sunset</span><strong id="sunset">—</strong></div></div>
+            <div class="highlight air"><span class="highlight-icon blue" aria-hidden="true">≋</span><div><span>Air quality · US AQI</span><strong id="aqi">—</strong></div></div>
+          </div>
+        </section>
+        <section class="glass explore-panel">
+          <div class="globe" aria-hidden="true">◎<span>✧</span></div>
+          <div><h2>Explore the world</h2><p>Check the forecast anywhere.</p><button class="primary-button" id="exploreBtn">Explore More</button></div>
+        </section>
+      </aside>
+    </div>
+    <footer><span>Forecast data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · Model-based estimates</span><button class="text-button" id="footerAbout">About SkyCast</button></footer>
+  </main>
+  <dialog id="searchDialog" class="modal">
+    <div class="modal-heading"><h2>Find a location</h2><button class="close-button" data-close aria-label="Close">×</button></div>
+    <form id="cityForm" class="city-form"><label for="cityInput">City or place name</label><div class="input-row"><input id="cityInput" type="search" placeholder="e.g. Itahari, London, Tokyo" autocomplete="off" required><button class="primary-button" type="submit">Search</button></div></form>
+    <p id="searchStatus" role="status" aria-live="polite" class="modal-note"></p>
+    <div id="searchResults" class="location-list"></div>
+    <div class="modal-section"><h3>Saved locations</h3><div id="savedList" class="location-list"></div></div>
+    <div class="modal-section"><h3>Popular destinations</h3><div id="popularList" class="location-list"></div></div>
+  </dialog>
+  <dialog id="settingsDialog" class="modal">
+    <div class="modal-heading"><h2>Settings</h2><button class="close-button" data-close aria-label="Close">×</button></div>
+    <p class="modal-note">Your preferences are saved on this device.</p>
+    <div class="setting-row"><label for="tempUnit">Temperature</label><select id="tempUnit"><option value="C">Celsius (°C)</option><option value="F">Fahrenheit (°F)</option></select></div>
+    <div class="setting-row"><label for="windUnit">Wind speed</label><select id="windUnit"><option value="kmh">km/h</option><option value="mph">mph</option><option value="ms">m/s</option></select></div>
+    <div class="setting-row"><label for="themeSelect">Appearance</label><select id="themeSelect"><option value="dark">Midnight blue</option><option value="light">Light blue</option></select></div>
+    <div class="setting-row"><span>Weather data</span><button class="pill-button" id="refreshBtn">Refresh forecast</button></div>
+  </dialog>
+  <dialog id="aboutDialog" class="modal">
+    <div class="modal-heading"><h2>About SkyCast</h2><button class="close-button" data-close aria-label="Close">×</button></div>
+    <p>SkyCast is a lightweight weather dashboard with a Himalayan-inspired design. Search for a city, compare the next seven days, and explore a location on the map.</p>
+    <p>Weather and air quality estimates come from Open-Meteo. They are model forecasts, not readings from a local weather station. Demo mode uses synthetic values from the local SkyCast backend and never represents them as live. Live errors remain errors. The Analytics page uses the WeatherIQ engine for historical analysis and ML.</p>
+    <p>If you choose device location, SkyCast requests browser permission and sends only rounded, approximate coordinates through the SkyCast API to Open-Meteo. Official emergency alerts are not supplied by this application. Check your local meteorological authority for official warnings.</p>
+    <p>Location artwork uses openly licensed Wikimedia Commons images when confirmed; when none is available a clearly illustrative background is used. The map uses OpenStreetMap and Leaflet. Interfaces use HTML, CSS and modular JavaScript.</p>
+    <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Weather API documentation</a>
+  </dialog>
+  <dialog id="dayDialog" class="modal">
+    <div class="modal-heading"><h2 id="dayTitle">Daily forecast</h2><button class="close-button" data-close aria-label="Close">×</button></div>
+    <div id="dayDetails"></div>
+  </dialog>
+  <dialog id="mapDialog" class="modal map-modal">
+    <div class="modal-heading"><h2>Explore weather</h2><button class="close-button" data-close aria-label="Close">×</button></div>
+    <p class="modal-note">Choose a location on the map to see its forecast. Standard OpenStreetMap tiles use local-language labels; the selected city is shown using the search result. Values represent the selected point, not a satellite or radar layer.</p>
+    <div class="map-toolbar"><button class="pill-button" id="mapSearchBtn">Search city</button><label for="mapMetric">Show <select id="mapMetric"><option value="temp">Temperature</option><option value="wind">Wind speed</option><option value="rain">Precipitation</option></select></label></div>
+    <div id="map" class="map" aria-label="Location selection map"></div>
+    <div id="mapMessage" class="modal-note" role="status"></div>
+  </dialog>
+  <noscript><div class="noscript">Please enable JavaScript to load the forecast.</div></noscript>
+</body>
+</html>

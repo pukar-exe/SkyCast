@@ -1,0 +1,70 @@
+SKYCAST - WORLDWIDE LOCATION BACKGROUNDS (maintenance patch)
+==========================================================
+For the existing SkyCast-Integrated maintenance project (version 2.0.0).
+No new version, dependency, API key, backend, GitHub push or deployment.
+
+Install (Windows, VS Code):
+1. Stop the running site in VS Code Terminal: Ctrl+C.
+2. Back up your existing frontend folder (copy it somewhere safe).
+3. Extract this ZIP. Open the extracted folder.
+4. Copy the frontend folder from this patch into your existing
+   SkyCast-Integrated folder (the folder that contains launch.py).
+   Windows will ask to replace existing files. Choose Replace.
+   This merges into the existing frontend, not a separate new project.
+   Only these three files are in the patch:
+     frontend/js/background.js
+     frontend/tests/background.test.mjs
+     frontend/tests/responsive_browser.py
+5. In the existing project terminal run:
+     .\.venv\Scripts\python.exe launch.py
+   Open the localhost URL printed by the launcher (or the original URL).
+   Press Ctrl+F5 in Chrome to reload the updated JavaScript.
+6. Select different cities: London (United Kingdom), New York (United
+   States), Tokyo (Japan), Kathmandu (Nepal), Sydney (Australia),
+   Bhadrapur (Nepal). Allow up to 20 seconds on a slow connection.
+   A photo credit indicates an actual downloaded illustrative photo.
+   If unavailable, the weather-themed/region illustration remains.
+
+How it works:
+- Automatic lookup on selecting a public city. Wikipedia search and
+  alternate titles, then Wikidata photo claims, then Commons text search
+  for nearby geotagged scenery. No API key or manual upload required.
+- Exact or city-qualified name and approximate distance checks reduce
+  same-name mismatches; Commons fallback requires coordinates within 40km.
+- Rejects unsuitable filenames, non-landscape images and unapproved
+  licenses/hosts. Credits author, source and license. Illustrative
+  scenery is not live camera imagery; the weather data is independent.
+- Uses the existing responsive image sizes, weather/day/night overlays,
+  and offline fallback. Successful image URL/credit metadata is cached
+  in browser local storage for 7 days, at most 50 size/place entries.
+  The browser handles actual HTTP image caching. Private/map locations
+  skip external photo lookup; only public names or resulting public
+  file names/entity IDs are sent, not the selected coordinates.
+- No service can guarantee all cities or villages have qualifying photos.
+  Country-only selections depend on the existing city geocoding feature;
+  this patch does not change that feature. Current behavior searches
+  cities around the world, not an entire country's representative image.
+- Wikimedia availability, browser network restrictions, rate limits and
+  image suitability affect results. The fallback keeps the interface usable.
+
+Verification:
+- Node frontend unit tests: 20 passed (14 background, 6 weather/API).
+- Python backend unit/integration tests: 19 passed.
+- Simulated provider tests include direct title, Wikidata aliases,
+  coordinate checks, licensed images, Commons fallback, cached photos,
+  rapid city switches, offline fallback and all ten original size buckets.
+- Real Wikimedia requests were not tested here (network restricted).
+  Browser visual/responsive testing not repeated; styling unchanged,
+  and size calculation was tested with the original ten widths.
+- Optional: from the existing project root with Node installed,
+    node --test frontend/tests/background.test.mjs frontend/tests/weather.test.mjs
+  Existing TEST_SKYCAST.bat runs both Python and Node tests.
+
+Rollback:
+Stop the server (Ctrl+C), restore your backup frontend folder, restart.
+No database or backend changes.
+
+API documentation:
+https://www.mediawiki.org/wiki/API:Pageimages
+https://www.mediawiki.org/wiki/API:Geosearch
+https://www.wikidata.org/wiki/Wikidata:Data_formats
